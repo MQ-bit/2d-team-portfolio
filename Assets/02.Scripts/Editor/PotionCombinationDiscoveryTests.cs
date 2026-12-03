@@ -139,6 +139,8 @@ public sealed class PotionCombinationDiscoveryTests
             }
 
             Assert.That(row, Is.Not.Null);
+            // EditMode에서는 Awake가 실행되지 않는다. 행은 Awake에서 버튼을 켠다.
+            Invoke(row, "Awake");
             Invoke(table, "RefreshRows");
             Assert.That(row.Button.enabled, Is.True);
             Assert.That(row.Button.targetGraphic.raycastTarget, Is.True);
