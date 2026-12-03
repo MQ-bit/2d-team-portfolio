@@ -64,6 +64,7 @@ public sealed class GameSoundData : ScriptableObject
 
         public GameSoundId Id => _id;
         public AudioClip Clip => _clip;
+        public SoundChannel Channel => _channel;
         public float Volume => _volume;
         public float EndTime => _endTime;
         public float Interval => Mathf.Max(0f, _interval);

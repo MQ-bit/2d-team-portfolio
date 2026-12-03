@@ -28,10 +28,11 @@ internal sealed class SoundPlaybackChannel
         _volumeController = volumeController;
         _root = new GameObject(channel.ToString()).transform;
         _root.SetParent(rootTransform, false);
-        _group = volumeController.FindGroup(channel);
-        _isBgm = channel == SoundChannel.Bgm;
-        _maxVoices = GetMaxVoices(channel);
-        _keepPlayingVoices = channel == SoundChannel.EnemyDeath;
+        SoundChannelSettings settings = SoundChannelSettings.Of(channel);
+        _group = volumeController.FindGroup(settings.MixerGroupPath);
+        _isBgm = settings.UsesBgmVolume;
+        _maxVoices = settings.MaxVoices;
+        _keepPlayingVoices = settings.DropsNewWhenFull;
     }
 
     public SoundHandle Play(AudioClip clip, float volume, float startOffset,
@@ -143,18 +144,5 @@ internal sealed class SoundPlaybackChannel
         if (_keepPlayingVoices) return null;
         oldest.Release();
         return oldest;
-    }
-
-    private static int GetMaxVoices(SoundChannel channel)
-    {
-        switch (channel)
-        {
-            case SoundChannel.Bgm: return 3;
-            case SoundChannel.Ui: return 4;
-            case SoundChannel.Player: return 8;
-            case SoundChannel.Potion: return 8;
-            case SoundChannel.EnemyDeath: return 4;
-            default: return 16;
-        }
     }
 }

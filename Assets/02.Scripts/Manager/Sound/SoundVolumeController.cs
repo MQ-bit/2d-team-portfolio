@@ -41,19 +41,14 @@ internal sealed class SoundVolumeController
         // 복원한 믹서 볼륨은 SoundManager.Start에서 적용한다.
     }
 
-    // Bgm과 Sfx는 Master 바로 아래, 나머지 효과음 채널은 Sfx 아래에 있다.
-    public AudioMixerGroup FindGroup(SoundChannel channel)
+    // 채널별 경로는 SoundChannelSettings가 정한다.
+    public AudioMixerGroup FindGroup(string path)
     {
         if (_mixer == null)
         {
             return null;
         }
 
-        // 사망음은 별도 보이스 풀을 쓰되 기존 Sfx 믹서와 볼륨을 공유한다.
-        if (channel == SoundChannel.EnemyDeath) channel = SoundChannel.Sfx;
-        string path = channel == SoundChannel.Bgm || channel == SoundChannel.Sfx
-            ? $"Master/{channel}"
-            : $"Master/Sfx/{channel}";
         AudioMixerGroup[] groups = _mixer.FindMatchingGroups(path);
         if (groups.Length == 0)
         {
