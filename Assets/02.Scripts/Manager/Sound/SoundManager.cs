@@ -67,8 +67,7 @@ public class SoundManager : MonoBehaviour
     {
         GameSoundData.Entry entry = GetSound(id);
         if (entry == null || entry.Clip == null) return default;
-        if (id != GameSoundId.ExplodingEnemyDeath && id != GameSoundId.RangedEnemyDeath
-            && id != GameSoundId.ReaperDeath)
+        if (!SoundChannelSettings.Of(entry.Channel).LimitsRepeatInterval)
         {
             return entry.Play();
         }

@@ -22,8 +22,13 @@ internal sealed class SoundPlayback
     {
         if (IsPaused == paused) return;
         IsPaused = paused;
-        _channels[(int)SoundChannel.Player].SetPaused(paused, fadeTime);
-        _channels[(int)SoundChannel.Potion].SetPaused(paused, fadeTime);
+        for (int i = 0; i < _channels.Length; i++)
+        {
+            if (SoundChannelSettings.Of((SoundChannel)i).PausesWithGame)
+            {
+                _channels[i].SetPaused(paused, fadeTime);
+            }
+        }
     }
 
     public SoundHandle Play(AudioClip clip, SoundChannel channelId, float volume,
